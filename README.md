@@ -30,37 +30,41 @@ A real-time software simulation system built in **MATLAB, Simulink, and SUMO** t
 ## Repository Structure
 
 ```text
-AI_Siren_Detection/
+AI-Based-Ambulance-Siren-Detection-and-Smart-Traffic-Light-Control/
 ├── README.md
-├── Model_YAMNet_NEWCNN/                  # Main Production System, Simulink & Testing Scripts
+├── setup.md
+│
+├── Model_YAMNet_NEWCNN/                  # Upgraded Report 2 System (YAMNet + Neural Classifier & Simulink)
 │   ├── Model_YAMNet_NEWCNN.mat           # Final trained neural classifier & normalization parameters
 │   ├── Experiment_Data_and_Model.mat     # Full experiment checkpoint & model data
-│   ├── Simulink.slx                      # Real-time Simulink model (Audio In -> Siren_Decision -> Traffic_Controller)
-│   ├── detectSirenStep.m                 # MATLAB Function block inference & state logic
-│   ├── Controlled_SNR_Mixing.m           # Interactive SNR (-5 dB to +10 dB) noise-mixing testing GUI
-│   ├── Real_World_Field_Recording.m      # Standalone real-time live microphone detection script
-│   ├── Real_Sumo.m                       # MATLAB–SUMO state synchronization script
+│   ├── Simulink.slx                      # Updated real-time Simulink model
+│   ├── detectSirenStep.m                 # Updated MATLAB Function block logic (YAMNet, Th = 0.55)
+│   ├── Controlled_SNR_Mixing.m           # Interactive SNR (-5 dB to +10 dB) noise-mixing GUI
+│   ├── Real_World_Field_Recording.m      # Standalone real-time live microphone script
+│   ├── Real_Sumo.m                       # Updated MATLAB–SUMO state synchronization script
 │   ├── realtimeSumoMonitor.m             # Live Simulink vs. SUMO switching delay monitor (ms)
-│   ├── Metrics_Table.csv                 # Threshold sweep evaluation metrics
-│   ├── Evaluation_Plots.png              # Confusion Matrix, ROC-AUC, and PR-AUC curves
-│   ├── Threshold_Curve_001.png           # Threshold sensitivity analysis (0.01 to 0.80)
-│   └── Mel_Spectrogram_Comparison.png    # Spectral signature comparison (Siren vs. Car Horn)
+│   └── *.png / Metrics_Table.csv         # Evaluation plots (Confusion Matrix, ROC, PR, Threshold Curve)
 │
-├── Experiments/                          # 10-Fold Cross-Validation Logs & History
+├── Experiments/                          # 10-Fold Cross-Validation Logs & History (YAMNet)
 │   ├── 2026-11-23_10-57-32_YAMNet_256_64_10FoldCV/
 │   └── All_Experiments_History.csv
 │
-├── sim1/                                 # SUMO Intersection Network, Routes & Python TraCI Bridge
+├── sim1/                                 # Updated SUMO Simulation Files
 │
-└── Root Reference Scripts & Features/    # Standalone training, feature extraction & plotting scripts
-    ├── YAMNet_Features.mat               # Extracted UrbanSound8K [Mean, Max] YAMNet embeddings
-    ├── trainedSirenModel_YAMNet.mat      # Saved standalone trained model
-    ├── code 1.txt – Code 5.txt           # Feature extraction & 10-Fold CV training scripts
-    ├── SNR code.txt                      # Reference SNR testing script
-    ├── Test Code.txt                     # Reference live microphone script
-    └── curves code.txt                   # ROC, PR, and threshold plotting script
+├── Standalone YAMNet Scripts & Data/     # Extracted Features & Reference Scripts (Root)
+│   ├── YAMNet_Features.mat               # Extracted UrbanSound8K [Mean, Max] YAMNet embeddings
+│   ├── trainedSirenModel_YAMNet.mat      # Standalone trained YAMNet classifier
+│   ├── code 1.txt – Code 5.txt           # Feature extraction & 10-Fold CV training scripts
+│   └── SNR code.txt / Test Code.txt / curves code.txt
+│
+└── Earlier Baseline & Initial SUMO Files/ # Report 1 Custom CNN & Early Prototype Files (Root)
+    ├── s4.slx / s4.slxc / slprj/         # Initial Simulink model & build cache
+    ├── detectSirenStep.m                 # Earlier CNN-based Simulink step function
+    ├── emergencyTrafficControl.m / Siren_Traffic_Response_Analysis.m
+    ├── startSumoBridge.m / updateSumoStep.m / realtimeSumoMonitor.m
+    ├── run_sumo_bridge.py / sumo_live_graph.py / check_links.py / check_tls.py
+    └── intersection.net.xml / edges.edg.xml / nodes.nod.xml / traffic.rou.xml / simulation.sumocfg / gui.settings.xml / tls_cmd.txt
 ```
-
 ---
 
 ## Prerequisites
